@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
+import coverImage from '../images/01-cover.jpg';
+import familyInviteImage from '../images/02-family-invite.jpg';
+import haldiImage from '../images/03-haldi.jpg';
+import mehendiImage from '../images/04-mehendi.jpg';
+import sangeetImage from '../images/05-engagement-sangeet.jpg';
+import weddingImage from '../images/06-wedding.jpg';
 
 const events = [
   {
     title: 'Mehendi Ceremony',
     time: '11 AM onwards',
     venue: 'Plot No. 113, Block B, Gadge Nagar, Nagpur',
-    image: 'images/04-mehendi.jpg',
+    image: mehendiImage,
     alt: 'Mehendi Ceremony invitation',
     map: 'https://maps.app.goo.gl/SCspFTKHjjBuoQbq8',
     cropBottom: true,
@@ -14,7 +20,7 @@ const events = [
     title: 'Haldi Ceremony',
     time: '7:30 PM onwards',
     venue: 'Plot No. 113, Block B, Gadge Nagar, Nagpur',
-    image: 'images/03-haldi.jpg',
+    image: haldiImage,
     alt: 'Haldi Ceremony invitation',
     map: 'https://maps.app.goo.gl/SCspFTKHjjBuoQbq8',
     cropBottom: true,
@@ -23,7 +29,7 @@ const events = [
     title: 'Engagement & Sangeet',
     time: '7 PM onwards',
     venue: 'Nakshatra Banquet, Times Square Building, besides Empress Mall, Nagpur – 440018',
-    image: 'images/05-engagement-sangeet.jpg',
+    image: sangeetImage,
     alt: 'Engagement and Sangeet invitation',
     map: 'https://www.google.com/maps/search/?api=1&query=Nakshatra%20Banquet%2C%20Times%20Square%20Building%2C%20besides%20Empress%20Mall%2C%20Nagpur%20440018',
     cropBottom: true,
@@ -32,7 +38,7 @@ const events = [
     title: 'Wedding Ceremony',
     time: '9:02 AM onwards',
     venue: 'Nakshatra Banquet, Times Square Building, besides Empress Mall, Nagpur – 440018',
-    image: 'images/06-wedding.jpg',
+    image: weddingImage,
     alt: 'Wedding Ceremony invitation',
     map: 'https://www.google.com/maps/search/?api=1&query=Nakshatra%20Banquet%2C%20Times%20Square%20Building%2C%20besides%20Empress%20Mall%2C%20Nagpur%20440018',
     cropBottom: true,
@@ -255,11 +261,11 @@ function Invitation({ visible }) {
       </header>
 
       <section className="invitation-art" aria-label="Wedding invitation" data-reveal>
-        <div className="cover-frame"><img src="images/01-cover.jpg" alt="Wedding invitation cover for Rashmi and Rupam, framed by flowers and an ornamental arch" fetchPriority="high" /></div>
+        <div className="cover-frame"><img src={coverImage} alt="Wedding invitation cover for Rashmi and Rupam, framed by flowers and an ornamental arch" fetchPriority="high" /></div>
       </section>
       <section className="family-art" aria-label="Family invitation" data-reveal>
         <div className="family-label"><span>With the blessings of our loved ones</span></div>
-        <div className="cover-frame cover-frame--family"><img src="images/02-family-invite.jpg" alt="Family invitation for the wedding of Rashmi and Rupam" loading="lazy" /></div>
+        <div className="cover-frame cover-frame--family"><img src={familyInviteImage} alt="Family invitation for the wedding of Rashmi and Rupam" loading="lazy" /></div>
       </section>
 
       <section className="celebrations" aria-labelledby="celebrations-heading">
