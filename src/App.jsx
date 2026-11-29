@@ -261,7 +261,14 @@ function Invitation({ visible }) {
       </header>
 
       <section className="invitation-art" aria-label="Wedding invitation" data-reveal>
-        <div className="cover-frame"><img src={coverImage} alt="Wedding invitation cover for Rashmi and Rupam, framed by flowers and an ornamental arch" fetchPriority="high" /></div>
+        <div className="cover-frame cover-frame--hero">
+          <img src={coverImage} alt="Wedding invitation cover for Rashmi and Rupam, framed by flowers and an ornamental arch" fetchPriority="high" />
+          {[0, 1, 2, 3].map((corner) => (
+            <span className={`cover-corner cover-corner--${corner}`} aria-hidden="true" key={corner}>
+              <svg viewBox="0 0 40 40"><path d="M4 36V18C4 10 10 4 18 4h18M5 27c6 0 10-4 10-10M13 9c0 5 3 8 8 8M20 5c0 4 3 7 7 7M8 31c5-1 8-4 9-9M12 23c-4-1-6-4-6-7 4 0 7 2 8 6M22 8c-1-4 1-7 4-9 2 4 1 7-2 10M24 16c4-1 7 1 9 4-4 2-7 1-10-2" /></svg>
+            </span>
+          ))}
+        </div>
       </section>
       <section className="family-art" aria-label="Family invitation" data-reveal>
         <div className="family-label"><span>With the blessings of our loved ones</span></div>
