@@ -189,7 +189,7 @@ function EventCard({ event, index }) {
 function Invitation({ visible }) {
   useEffect(() => {
     const root = document.documentElement;
-    const palette = ['#f5f1e6', '#b7d8cf', '#f0e5d1', '#e2e8d3', '#f4edc9', '#d1dfeb', '#f0dddd', '#f5eee3'];
+    const palette = ['#f5f1e6', '#b7d8cf', '#f0e5d1', '#e2e8d3', '#f4edc9', '#d1dfeb', '#e6caca', '#f5eee3'];
     const anchors = [
       document.querySelector('.page-header'),
       document.querySelector('.invitation-art'),
