@@ -160,7 +160,8 @@ function Welcome({ onOpen }) {
 
 function EventCard({ event, index }) {
   return (
-    <article data-reveal className={`event-card${index % 2 ? ' event-card--reverse' : ''}`}>
+    <article data-reveal className={`event-card event-card--animated${index % 2 ? ' event-card--reverse' : ''}`}>
+      <span className="event-bg-motion" aria-hidden="true" />
       <div className="event-art-wrap">
       <div className={`event-art-frame${event.cropBottom ? ' event-art-frame--crop-bottom' : ''}`}>
           <img src={event.image} alt={event.alt} loading="lazy" />
@@ -235,14 +236,23 @@ function Invitation({ visible }) {
   useEffect(() => {
     const sections = document.querySelectorAll('[data-reveal]');
     if (!('IntersectionObserver' in window)) {
-      sections.forEach((section) => section.classList.add('is-visible'));
+      sections.forEach((section) => {
+        section.classList.add('is-visible');
+        if (section.classList.contains('event-card')) section.classList.add('is-in-view');
+      });
       return undefined;
     }
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          if (entry.target.classList.contains('event-card')) {
+            entry.target.classList.add('is-in-view');
+          } else {
+            observer.unobserve(entry.target);
+          }
+        } else if (entry.target.classList.contains('event-card')) {
+          entry.target.classList.remove('is-in-view');
         }
       });
     }, { threshold: 0.14 });
@@ -301,14 +311,42 @@ export default function App() {
   const [opened, setOpened] = useState(false);
 
   useEffect(() => {
+    const previousRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+    window.history.replaceState(null, '', window.location.href);
+
+    const returnToTop = () => window.scrollTo(0, 0);
+    const handlePopState = (event) => {
+      setOpened(Boolean(event.state?.weddingInvitationOpen));
+      returnToTop();
+    };
+
+    returnToTop();
+    window.addEventListener('pageshow', returnToTop);
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.history.scrollRestoration = previousRestoration;
+      window.removeEventListener('pageshow', returnToTop);
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
     document.body.classList.toggle('invitation-open', opened);
     return () => document.body.classList.remove('invitation-open');
   }, [opened]);
 
+  function openInvitation() {
+    window.history.pushState({ weddingInvitationOpen: true }, '', window.location.href);
+    window.scrollTo(0, 0);
+    setOpened(true);
+  }
+
   return (
     <>
       <Invitation visible={opened} />
-      {!opened && <Welcome onOpen={() => setOpened(true)} />}
+      {!opened && <Welcome onOpen={openInvitation} />}
     </>
   );
 }
