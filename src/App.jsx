@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import coverImage from '../images/01-cover.jpg';
 import familyInviteImage from '../images/02-family-invite.jpg';
 import haldiImage from '../images/03-haldi.jpg';
@@ -347,6 +348,7 @@ export default function App() {
     <>
       <Invitation visible={opened} />
       {!opened && <Welcome onOpen={openInvitation} />}
+      <Analytics />
     </>
   );
 }
